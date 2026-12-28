@@ -1,130 +1,384 @@
+ 
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="km">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sign In</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+<title>ចូលគណនី - ISTAD</title>
 
-  body {
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Khmer OS', 'Noto Sans Khmer', sans-serif;
+  min-height: 100vh;
+  background: #fff;
+}
+
+/* NAVBAR */
+.navbar {
+  width: 100%;
+  min-height: 64px;
+  background: #263f96;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+  color: white;
+}
+
+.logo img {
+  width: 128px;
+  height: auto;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: #ffd43b;
+}
+
+.nav-links .arrow {
+  margin-left: 5px;
+  font-size: 11px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.action-btn {
+  background: #f5c400;
+  color: #263f96;
+  padding: 11px 18px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.language span {
+  font-size: 18px;
+}
+
+.language.active {
+  border-bottom: 2px solid white;
+  padding-bottom: 5px;
+}
+
+.language-divider {
+  height: 27px;
+  width: 1px;
+  background: rgba(255,255,255,.35);
+}
+
+/* LOGIN SECTION */
+.main-content {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: #fff;
+}
+
+.card {
+  background: #fff;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 30px rgba(38,63,150,.10);
+}
+
+.card h1 {
+  font-size: 25px;
+  color: #263f96;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.card p.sub {
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #d3d3d3;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: .2s;
+}
+
+.field input:focus {
+  border-color: #263f96;
+  box-shadow: 0 0 0 3px rgba(38,63,150,.12);
+}
+
+.field input::placeholder {
+  color: #aaa;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 22px;
+  gap: 10px;
+}
+
+.options label {
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.options a {
+  color: #263f96;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.options a:hover {
+  text-decoration: underline;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  background: #263f96;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #1c3078;
+}
+
+.signup {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  margin-top: 22px;
+}
+
+.signup a {
+  color: #263f96;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 12px 4%;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .nav-right {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    justify-content: space-between;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
     justify-content: center;
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .action-btn {
+    font-size: 11px;
+    padding: 9px 12px;
+  }
+
+  .language {
+    font-size: 11px;
+  }
+
+  .main-content {
+    min-height: calc(100vh - 100px);
+  }
+}
+
+@media (max-width: 420px) {
+  .logo img {
+    width: 100px;
+  }
+
+  .nav-right {
+    gap: 7px;
+  }
+
+  .action-btn {
+    display: none;
   }
 
   .card {
-    background: #fff;
-    width: 100%;
-    max-width: 400px;
-    padding: 40px 32px;
-    border-radius: 12px;
-    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+    padding: 32px 22px;
   }
-
-  .card h1 {
-    font-size: 24px;
-    color: #222;
-    text-align: center;
-    margin-bottom: 8px;
-  }
-
-  .card p.sub {
-    text-align: center;
-    color: #777;
-    font-size: 14px;
-    margin-bottom: 28px;
-  }
-
-  .field { margin-bottom: 18px; }
-
-  .field label {
-    display: block;
-    font-size: 13px;
-    color: #444;
-    margin-bottom: 6px;
-    font-weight: 600;
-  }
-
-  .field input {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #d3d3d3;
-    border-radius: 8px;
-    font-size: 15px;
-    outline: none;
-    transition: border-color .2s, box-shadow .2s;
-  }
-
-  .field input:focus {
-    border-color: #2c5364;
-    box-shadow: 0 0 0 3px rgba(44,83,100,.15);
-  }
-
-  .options {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
-    margin-bottom: 20px;
-  }
-
-  .options a { color: #2c5364; text-decoration: none; }
-  .options a:hover { text-decoration: underline; }
-
-  button {
-    width: 100%;
-    padding: 13px;
-    background: linear-gradient(135deg, #203a43, #2c5364);
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: opacity .2s;
-  }
-
-  button:hover { opacity: .9; }
-
-  .signup {
-    text-align: center;
-    font-size: 14px;
-    color: #555;
-    margin-top: 22px;
-  }
-
-  .signup a { color: #2c5364; text-decoration: none; font-weight: 600; }
+}
 </style>
 </head>
+
 <body>
 
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+  <a href="/" class="logo">
+    <img
+      src="https://www.istad.co/_next/image?url=%2Fschool-logo%2Flogo-white-version.png&w=128&q=75"
+      alt="ISTAD Logo"
+    >
+  </a>
+
+  <div class="nav-links">
+    <a href="#">សិក្សាផ្នែក <span class="arrow">▼</span></a>
+    <a href="#">ព័ត៌មាន</a>
+    <a href="#">វគ្គសិក្សា <span class="arrow">▼</span></a>
+    <a href="#">អំពី ISTAD <span class="arrow">▼</span></a>
+  </div>
+
+  <div class="nav-right">
+
+    <a href="#" class="action-btn">
+      ▣ &nbsp; ការចុះឈ្មោះចូលរៀន
+    </a>
+
+    <a href="#" class="language active">
+      <span>🇰🇭</span> ភាសាខ្មែរ
+    </a>
+
+    <div class="language-divider"></div>
+
+    <a href="#" class="language">
+      <span>🇬🇧</span> English
+    </a>
+
+  </div>
+</nav>
+
+<!-- LOGIN FORM -->
+<main class="main-content">
+
   <form class="card" action="/login" method="POST" autocomplete="on">
-    <h1>Welcome back</h1>
-    <p class="sub">Sign in to your account</p>
+
+    <h1>សូមស្វាគមន៍មកកាន់ ISTAD</h1>
+    <p class="sub">សូមចូលគណនីរបស់អ្នក</p>
 
     <div class="field">
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      <label for="email">អ៊ីមែល</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="បញ្ចូលអ៊ីមែលរបស់អ្នក"
+        required
+      >
     </div>
 
     <div class="field">
-      <label for="password">Password</label>
-      <input type="password" id="password" name="password" placeholder="••••••••" required minlength="8">
+      <label for="password">ពាក្យសម្ងាត់</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="បញ្ចូលពាក្យសម្ងាត់របស់អ្នក"
+        required
+        minlength="8"
+      >
     </div>
 
     <div class="options">
-      <label><input type="checkbox" name="remember"> Remember me</label>
-      <a href="/forgot-password">Forgot password?</a>
+      <label>
+        <input type="checkbox" name="remember">
+        ចងចាំខ្ញុំ
+      </label>
+
+      <a href="/forgot-password">ភ្លេចពាក្យសម្ងាត់?</a>
     </div>
 
-    <button type="submit">Sign In</button>
+    <button type="submit">ចូលគណនី</button>
 
-    <p class="signup">Don't have an account? <a href="/register">Create one</a></p>
+    <p class="signup">
+      មិនទាន់មានគណនីមែនទេ?
+      <a href="/register">បង្កើតគណនីថ្មី</a>
+    </p>
+
   </form>
+
+</main>
 
 </body>
 </html>
